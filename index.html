@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Innovación y Capacitación Tecnológica</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div id="bubble-canvas"></div>
+    <div id="portal-principal">
+        <div class="main-wrapper">
+            <div class="bienvenida-container">
+                <h2>Bienvenida al Portal de Innovación y Capacitación Tecnológica</h2>
+                <p>Este espacio ha sido diseñado como un entorno integral para la formación en habilidades digitales y pedagógicas. Nuestra misión es transformar la educación guatemalteca mediante la integración estratégica de <strong>Software Libre</strong> y las últimas tendencias en <strong>TIC</strong>.</p>
+                <p>Aquí encontrarás una ruta de aprendizaje estructurada que incluye desde cursos virtuales en Moodle hasta recursos multimedia y propuestas de solución a problemáticas educativas actuales.</p>
+            </div>
+            <div class="grid-estrategia">
+                <div class="card-estrategia">
+                    <h3>Meta del Proyecto</h3>
+                    <p>"Convertirse en un referente digital de capacitación que impulse la transformación docente en Guatemala, promoviendo el uso de herramientas tecnológicas innovadoras y accesibles para mejorar la calidad del proceso enseñanza-aprendizaje."</p>
+                </div>
+                <div class="card-estrategia">
+                    <h3>Objetivo General</h3>
+                    <p>"Diseñar y estructurar un entorno virtual de aprendizaje en Google Sites que integre de forma funcional herramientas de software libre, recursos multimedia y módulos de capacitación técnica."</p>
+                </div>
+            </div>
+            <div class="contenido-header">
+                <h1>Biblioteca digital</h1>
+                <p>El contenido que se presenta en este repositorio ha sido cuidadosamente seleccionado y estructurado para ofrecer una visión integral de las competencias tecnológicas necesarias en la labor docente contemporánea.</p>
+                <p>Este banco de recursos pone un énfasis especial en el desarrollo de soluciones críticas frente a los desafíos educativos que enfrenta Guatemala.</p>
+                <p class="instruccion-seleccion">Selecciona una de las categorías a continuación para acceder a los contenidos multimedia.</p>
+            </div>
+            <div class="galeria">
+                <div class="item" onclick="transicion(event, 'https://tecnologiayeshua.blogspot.com/2026/03/fase-1-presentacion-del-estudio-de-caso.html')">
+                    <img src="1.png" alt="Área 1">
+                    <h4>Módulo: Innovación Educativa</h4>
+                </div>
+                <div class="item" onclick="transicion(event, 'softwarelibre.html')">
+                    <img src="software libre.png" alt="Área 2">
+                    <h4>Módulo: Software Libre</h4>
+                </div>
+                <div class="item" onclick="transicion(event, 'herramientastic.html')">
+                    <img src="Tic.png" alt="Área 3">
+                    <h4>Módulo: Herramientas TIC</h4>
+                </div>
+                <div class="item" onclick="transicion(event, 'licencias.html')">
+                    <img src="lic.png" alt="Área 4">
+                    <h4>Módulo: licencias</h4>
+                </div>
+                <div class="item" onclick="transicion(event, 'videos.html')">
+                    <img src="video.png" alt="Área 5">
+                    <h4>Módulo: Recursos Multimedia</h4>
+                </div>
+                <div class="item" onclick="transicion(event, '#')">
+                    <img src="curso.png" alt="Área 6">
+                    <h4>Módulo: Curso</h4>
+                </div>
+            </div>
+            <footer class="footer-container">
+                <p><strong>Universidad de San Carlos de Guatemala</strong></p>
+                <p>Facultad de Humanidades - Departamento de Educación Virtual</p>
+                <p>Séptimo Ciclo | Portal de Innovación y Capacitación Tecnológica 2026</p>
+                <p style="font-size: 0.9em; color: #555;">
+                <a href="URL_DE_TU_PORTAL" style="text-decoration: none; color: #007bff; font-weight: bold;">
+                 Portal de Innovación y Capacitación Tecnológica
+                </a> 
+                <br>
+                © 2026 por <strong>Yeshua</strong>. 
+                <br>
+                Esta obra está bajo una licencia 
+                <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer" style="text-decoration: none; color: #007bff;">
+                CC BY-NC-SA 4.0
+                    <span style="display: inline-block; vertical-align: middle; margin-left: 5px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height:20px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="BY" style="height:20px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="NC" style="height:20px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="SA" style="height:20px;">
+                    </span>
+                </a>
+                </p>
+            </footer>
+        </div>
+    </div>
+    <div id="visor-pantalla-completa">
+        <button class="btn-volver" onclick="volver()">VOLVER</button>
+        <iframe id="iframe-full" src=""></iframe>
+    </div>
+    <script>
+        function transicion(event, url) {
+            const canvas = document.getElementById('bubble-canvas');
+            const x = event.clientX;
+            const y = event.clientY;
+            for (let i = 0; i < 40; i++) {
+                const b = document.createElement('div');
+                b.classList.add('full-screen-bubble');
+                b.style.left = `${x}px`;
+                b.style.top = `${y}px`;
+                const a = Math.random() * Math.PI * 2;
+                const d = Math.random() * 800 + 200;
+                b.style.setProperty('--tx', `${Math.cos(a) * d}px`);
+                b.style.setProperty('--ty', `${Math.sin(a) * d}px`);
+                b.style.width = b.style.height = `${Math.random() * 50 + 10}px`;
+                canvas.appendChild(b);
+                setTimeout(() => b.remove(), 1000);
+            }
+            setTimeout(() => {
+                document.getElementById('portal-principal').style.display = 'none';
+                document.getElementById('visor-pantalla-completa').style.display = 'block';
+                document.getElementById('iframe-full').src = url;
+            }, 500);
+        }
+        function volver() {
+            document.getElementById('portal-principal').style.display = 'block';
+            document.getElementById('visor-pantalla-completa').style.display = 'none';
+            document.getElementById('iframe-full').src = '';
+        }
+    </script>
+</body>
+</html>

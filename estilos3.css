@@ -1,0 +1,62 @@
+/* --- ESTILOS GENERALES --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 0; color: #333; line-height: 1.6;
+    background-color: #e0f2fe; 
+    background-image: 
+        linear-gradient(45deg, transparent 49.8%, #00f2ff 50%, transparent 50.2%),
+        linear-gradient(0deg, transparent 49.9%, #00f2ff 50%, transparent 50.1%),
+        repeating-linear-gradient(90deg, rgba(14, 165, 233, 0.05) 0px, rgba(14, 165, 233, 0.05) 1px, transparent 1px, transparent 4px),
+        linear-gradient(to bottom, #bae6fd, #e0f2fe);
+    background-size: 400px 400px, 600px 600px, 10px 100%, 100% 100%;
+    background-attachment: fixed;
+}
+
+.main-wrapper { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+/* --- CONTENEDORES --- */
+.info-section, .tic-card, .footer-simple {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);
+    border: 1px solid rgba(14, 165, 233, 0.1);
+    margin-bottom: 30px;
+}
+
+.info-section { padding: 40px; text-align: justify; border-left: 5px solid #0ea5e9; }
+.info-section h1 { color: #0369a1; text-align: center; margin-top: 0; letter-spacing: 1px; }
+.info-section hr { border: 0; height: 1px; background: linear-gradient(to right, transparent, #00f2ff, transparent); margin: 25px 0; }
+
+/* --- GRID DE HERRAMIENTAS --- */
+.grid-tic { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+
+.tic-card { 
+    padding: 25px; 
+    transition: all 0.3s ease; 
+    display: flex; 
+    flex-direction: column;
+    justify-content: space-between;
+}
+.tic-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4); }
+
+.tic-card h3 { color: #0369a1; border-bottom: 2px solid #0ea5e9; padding-bottom: 8px; margin-bottom: 15px; }
+
+/* --- BOTONES DE LAS TARJETAS --- */
+.card-actions { display: flex; gap: 10px; margin-top: 20px; }
+.btn-card {
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: 0.3s;
+    flex: 1;
+    text-align: center;
+}
+.btn-official { background-color: #0369a1; color: #ffffff; }
+.btn-official:hover { background-color: #00f2ff; color: #0369a1; }
+.btn-media { background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+/* --- FOOTER --- */
+.footer-simple { padding: 30px; text-align: center; color: #64748b; }
